@@ -18,13 +18,22 @@ window.QUIZ = {
      Metti 0 per farle tutte. Si cambia anche dall'ingranaggio sul sito. */
   numDomande: 10,
 
-  /* Testi del diploma finale (il regalo) */
-  regalo: {
+  /* Finale: il regalo dipende dai punti.
+     Più punti corretto che punti errore = PROMOSSA, altrimenti BOCCIATA.
+     In caso di pareggio decide "pareggio": 'promossa' oppure 'bocciata'. */
+  finale: {
     laureata: 'BEATRICE',
-    corso: 'la laurea in Viaggi, Puglia, Modena e Serie TV con il voto di',
-    titolo: 'Il tuo regalo',
-    frase: 'un viaggio a tua scelta!',
-    sotto: 'Scegli la destinazione, prepara la valigia e vivi questa nuova avventura!'
+    pareggio: 'promossa',
+    promossa: {
+      corso: 'la laurea in Viaggi, Puglia, Modena e Serie TV con il voto di',
+      regalo: 'il regalo da promossa!',
+      sotto: 'Brava dottoressa, te lo sei meritato. Chiedi alla commissione di consegnartelo!'
+    },
+    bocciata: {
+      corso: 'l\'esame di Viaggi, Puglia, Modena e Serie TV si chiude con l\'esito di',
+      regalo: 'il regalo da bocciatura!',
+      sotto: 'La commissione è stata clemente: c\'è un premio di consolazione anche per te. Chiedilo!'
+    }
   },
 
   /* Frasi a caso dopo ogni risposta */

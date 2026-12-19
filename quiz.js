@@ -204,27 +204,36 @@
   }
 
   function finish() {
-    const R = Q.regalo, tot = deck.length, p = ok / tot;
+    const F = Q.finale, tot = deck.length, p = ok / tot;
+    const promossa = ok > ko || (ok === ko && F.pareggio !== 'bocciata');
+    const T = promossa ? F.promossa : F.bocciata;
     const voto = Math.round(66 + p * 44);
-    $('dName').textContent = R.laureata || R.passeggera || 'BEATRICE';
-    if (R.corso) $('dCorso').textContent = R.corso;
-    $('dGrade').textContent = p === 1 ? '110 e lode' : `${voto}/110`;
+    document.querySelector('.diploma').classList.toggle('fail', !promossa);
+    $('dSub').textContent = promossa ? 'Diploma di laurea' : 'Verbale d\'esame';
+    $('dLead').textContent = promossa ? 'Si conferisce a' : 'Esame sostenuto da';
+    $('dName').textContent = F.laureata;
+    $('dCorso').textContent = T.corso;
+    $('dGrade').textContent = !promossa ? 'BOCCIATA' : p === 1 ? '110 e lode' : `${voto}/110`;
     $('dOk').textContent = ok; $('dKo').textContent = ko; $('dTot').textContent = tot;
-    $('dTitolo').textContent = R.titolo; $('dFrase').textContent = R.frase; $('dSotto').textContent = R.sotto;
-    $('dVerdict').textContent =
-      p === 1 ? 'Percorso netto: la commissione si alza in piedi. Corona d\'alloro completa!' :
-      p >= .7 ? 'Ottima discussione: qualche domanda sbagliata, ma la commissione è conquistata.' :
-      p >= .4 ? 'Discussione movimentata, ma il relatore ti ha difesa fino alla fine.' :
-      'La commissione ha avuto pietà di te. Laureata lo stesso… per miracolo!';
-    $('dSeal').innerHTML = `<svg viewBox="-50 -50 100 100"><circle r="46" fill="#dd4791"/><circle r="39" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><g transform="translate(0 2) scale(.5)">${CAP}</g></svg>`;
+    $('dFrase').textContent = T.regalo; $('dSotto').textContent = T.sotto;
+    $('dVerdict').textContent = promossa
+      ? (p === 1 ? 'Percorso netto: la commissione si alza in piedi. Corona d\'alloro completa!' :
+         p >= .7 ? 'Ottima discussione: qualche domanda sbagliata, ma la commissione è conquistata.' :
+         ok === ko ? 'Pareggio perfetto: il relatore ha votato per te. Promossa per un soffio!' :
+         'Discussione movimentata, ma il relatore ti ha difesa fino alla fine.')
+      : (ok === ko ? 'Pareggio perfetto, ma la commissione non perdona. Più punti errore che punti corretto… quasi.' :
+         'Troppi punti errore: la commissione ti rimanda alla prossima sessione.');
+    $('dSeal').innerHTML = promossa
+      ? `<svg viewBox="-50 -50 100 100"><circle r="46" fill="#dd4791"/><circle r="39" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><g transform="translate(0 2) scale(.5)">${CAP}</g></svg>`
+      : `<svg viewBox="-50 -50 100 100"><circle r="46" fill="#4f2fb0"/><circle r="39" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`;
     show('end');
-    confetti();
+    confetti(promossa);
   }
 
-  function confetti() {
+  function confetti(promossa = true) {
     const box = $('confetti'); box.innerHTML = '';
     if (reduceMotion) return;
-    const colors = ['#dd4791', '#ffc6e2', '#ffffff', '#b9a3f3', '#ffd3e8'];
+    const colors = promossa ? ['#dd4791', '#ffc6e2', '#ffffff', '#b9a3f3', '#ffd3e8'] : ['#b9a3f3', '#c7b6ef', '#4f2fb0', '#ffffff'];
     for (let i = 0; i < 70; i++) {
       const e = document.createElement('i');
       const kind = i % 3, c = pick(colors);

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#6a42d2">
 <meta name="robots" content="noindex">
 <title>L'ultimo esame di Bea</title>
-<meta name="claude:search" content="Quiz di laurea a scelta multipla: ogni risposta giusta aggiunge una foglia bianca alla corona d'alloro, ogni sbagliata un punto errore. Viola e rosa, con tocco e nastro. Alla fine un diploma con il voto di laurea e il regalo. Domande su città latinoamericane, Puglia, Modena e serie TV.">
+<meta name="claude:search" content="Quiz di laurea a scelta multipla: ogni risposta giusta aggiunge una foglia bianca alla corona d'alloro, ogni sbagliata un punto errore. Viola e rosa, con tocco e nastro. Alla fine un diploma o un verbale di bocciatura, con il regalo che dipende dai punti. Domande su città latinoamericane, Puglia, Modena e serie TV.">
 <link rel="stylesheet" href="quiz.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
       <h1>Dottoressa Bea, manca l'ultimo esame.</h1>
       <p class="lede">Una commissione molto severa ti farà qualche domanda: Latinoamérica, Puglia contro Modena e serie TV.
         Ogni risposta giusta è un <b>punto corretto</b> e una foglia sulla tua corona d'alloro, ogni sbagliata un <b>punto errore</b>.
-        Alla fine ricevi il diploma… e il regalo.</p>
+        Alla fine la commissione decide: promossa o bocciata. E il regalo cambia di conseguenza.</p>
       <button class="btn primary big" id="btnStart">Inizia l'esame</button>
     </div>
     <div class="hero-art" id="heroArt" aria-hidden="true"></div>
@@ -60,10 +60,10 @@
 <section id="end" class="screen">
   <div class="confetti" id="confetti" aria-hidden="true"></div>
   <div class="diploma">
-    <div class="d-head"><span>Università del Quiz</span><span class="d-sub">Diploma di laurea</span></div>
+    <div class="d-head"><span>Università del Quiz</span><span class="d-sub" id="dSub">Diploma di laurea</span></div>
     <div class="d-body">
       <div class="d-seal" id="dSeal" aria-hidden="true"></div>
-      <p class="d-small">Si conferisce a</p>
+      <p class="d-small" id="dLead">Si conferisce a</p>
       <div class="d-name" id="dName">BEATRICE</div>
       <p class="d-small" id="dCorso">la laurea in Viaggi, Puglia, Modena e Serie TV con il voto di</p>
       <div class="d-grade" id="dGrade">110 e lode</div>
@@ -74,8 +74,8 @@
       </div>
       <p class="d-verdict" id="dVerdict"></p>
       <div class="d-gift">
-        <small id="dTitolo">Il tuo regalo</small>
-        <div class="d-big" id="dFrase">un viaggio a tua scelta!</div>
+        <small>Il tuo regalo</small>
+        <div class="d-big" id="dFrase">il regalo da promossa!</div>
         <p id="dSotto"></p>
       </div>
       <div class="d-sign"><span>La commissione</span><span>Il relatore</span></div>

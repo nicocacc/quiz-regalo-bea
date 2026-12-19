@@ -2,7 +2,7 @@
 
 Quiz regalo di laurea, con i colori e il font di "Dove andiamo, Bea?".
 Bea risponde alle domande: ogni risposta giusta è un **punto corretto**, ogni sbagliata un **punto errore**.
-Ogni risposta giusta aggiunge una foglia alla corona d'alloro. Alla fine compare il diploma con il voto di laurea (110 e lode se le fa tutte giuste) e il regalo.
+Ogni risposta giusta aggiunge una foglia alla corona d'alloro. Alla fine la commissione decide: con più punti corretto che punti errore è **promossa** (diploma con voto, 110 e lode se le fa tutte giuste) e vince il regalo da promossa; altrimenti è **bocciata** e prende il regalo da bocciatura. Il pareggio si decide in `domande.js` (`pareggio`).
 
 ## Giocare
 - Online: `https://nicocacc.github.io/quiz-regalo-bea/` (vedi sotto come accenderlo).
@@ -10,7 +10,7 @@ Ogni risposta giusta aggiunge una foglia alla corona d'alloro. Alla fine compare
 - Si gioca col dito, col mouse o con la tastiera (1 2 3 per rispondere, Invio per andare avanti).
 
 ## Domande
-Tutto è in `domande.js`: domande, risposta giusta, spiegazione, frasi e testi del diploma e del regalo.
+Tutto è in `domande.js`: domande, risposta giusta, spiegazione, frasi e testi del finale (promossa e bocciata).
 Per partita escono 10 domande a caso (3 Latinoamérica, 2 Puglia, 2 Modena, 3 Serie TV).
 L'ingranaggio in alto a destra cambia il numero (5, 10, 15, 20 o tutte) e le categorie.
 

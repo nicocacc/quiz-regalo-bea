@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6a42d2">
+<meta name="robots" content="noindex">
+<title>Il quiz di Bea</title>
+<link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+<!-- ============ 1. INGRESSO ============ -->
+<section id="cover" class="screen on">
+  <button class="gear" id="btnSet" aria-label="Impostazioni" title="Impostazioni">
+    <svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+  </button>
+  <div class="cover-in">
+    <div class="cover-text">
+      <div class="chip-row"><span class="chip on">Quiz di laurea</span><span class="chip">🎓 ✈</span></div>
+      <h1>Pronta per il regalo, Bea?</h1>
+      <p class="lede">Rispondi alle domande e gira il mondo: Latinoamérica, Puglia contro Modena e serie TV.
+        Ogni risposta giusta è un <b>punto corretto</b>, ogni sbagliata un <b>punto errore</b>. Alla fine arriva il regalo.</p>
+      <button class="btn primary big" id="btnStart">Inizia il quiz</button>
+    </div>
+    <div class="globe" id="coverGlobe"></div>
+  </div>
+</section>
+
+<!-- ============ 2. GIOCO ============ -->
+<section id="game" class="screen">
+  <header class="hud">
+    <div class="hud-n">Domanda <b class="num" id="qNum">1</b> di <span class="num" id="qTot">10</span></div>
+    <div class="score ok"><b class="num" id="sOk">0</b><span>punti corretto</span></div>
+    <div class="score ko"><b class="num" id="sKo">0</b><span>punti errore</span></div>
+  </header>
+
+  <div class="stage">
+    <div class="globe-panel">
+      <div class="globe" id="gameGlobe"></div>
+    </div>
+
+    <article class="card qcard" id="page">
+      <div class="cat" id="cat"></div>
+      <h2 class="q" id="q"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback">
+        <div class="fb-phrase" id="fbPhrase"></div>
+        <p class="fb-info" id="fbInfo"></p>
+        <button class="btn blue" id="btnNext">Avanti</button>
+      </div>
+      <div class="stamp" id="stamp"></div>
+    </article>
+  </div>
+
+  <footer class="visas" id="visas" aria-label="Domande"></footer>
+</section>
+
+<!-- ============ 3. REGALO ============ -->
+<section id="end" class="screen">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="ticket">
+    <div class="t-main">
+      <div class="t-head"><span>Carta d'imbarco</span><img id="tDog" alt=""></div>
+      <div class="t-route">
+        <div><small>Da</small><b id="tDa">LAUREA</b></div>
+        <div class="t-line"><i></i><svg viewBox="0 0 24 24"><path class="pl" d="M12 1.6c.9 0 1.55.8 1.55 1.9v5.3l8.2 5.05v2.15l-8.2-2.5v5.15l2.2 1.6v1.6L12 20.9l-3.75.95v-1.6l2.2-1.6v-5.15l-8.2 2.5V14l8.2-5.05V3.5c0-1.1.65-1.9 1.55-1.9z" transform="rotate(90 12 12)"/></svg><i></i></div>
+        <div><small>A</small><b id="tA">OVUNQUE</b></div>
+      </div>
+      <div class="t-fields">
+        <div><small>Passeggera</small><b id="tName">BEATRICE</b></div>
+        <div><small>Punti corretto</small><b class="num" id="tOk">0</b></div>
+        <div><small>Punti errore</small><b class="num" id="tKo">0</b></div>
+      </div>
+      <p class="t-verdict" id="tVerdict"></p>
+      <div class="t-gift">
+        <small id="tTitolo">Il tuo regalo</small>
+        <div class="t-big" id="tFrase">un viaggio a tua scelta!</div>
+        <p id="tSotto"></p>
+      </div>
+    </div>
+    <div class="t-stub">
+      <small>Gate</small><b>30L</b>
+      <small>Posto</small><b>1A</b>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnAgain">Gioca di nuovo</button>
+</section>
+
+<!-- ============ IMPOSTAZIONI ============ -->
+<dialog id="dlgSet">
+  <form method="dialog">
+    <h3>Impostazioni</h3>
+    <label class="row">Domande per partita
+      <select id="setNum">
+        <option value="5">5</option><option value="10">10</option><option value="15">15</option>
+        <option value="20">20</option><option value="0">Tutte</option>
+      </select>
+    </label>
+    <fieldset id="setCats"><legend>Categorie</legend></fieldset>
+    <label class="row chk"><input type="checkbox" id="setMix"> Mescola l'ordine delle domande</label>
+    <p class="hint">Domande e testi si cambiano nel file <code>domande.js</code>.<br>Tastiera: 1 2 3 per rispondere, Invio per andare avanti.</p>
+    <div class="dlg-btns"><button value="ok" class="btn primary">Salva</button></div>
+  </form>
+</dialog>
+
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="vendor/mondo.js"></script>
+<script src="domande.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

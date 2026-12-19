@@ -1,5 +1,5 @@
 /* =====================================================================
-   QUIZ REGALO DI BEA — domande e testi
+   L'ULTIMO ESAME DI BEA — domande e testi
    ---------------------------------------------------------------------
    Puoi modificare tutto qui con un editor di testo (anche dal sito di
    GitHub: apri il file e premi la matita).
@@ -9,8 +9,7 @@
      r:   le 3 risposte, nell'ordine in cui compaiono (A, B, C)
      ok:  quale è giusta: 0 = A, 1 = B, 2 = C
      info: la spiegazione che compare dopo la risposta (facoltativa)
-     luoghi: dove gira il mappamondo dopo la risposta, [lat, lon, "nome"]
-             (puoi metterne più di uno, oppure toglierlo)
+     luoghi: [lat, lon, "nome"] dei posti citati (facoltativo, oggi non usato)
    ===================================================================== */
 
 window.QUIZ = {
@@ -19,19 +18,18 @@ window.QUIZ = {
      Metti 0 per farle tutte. Si cambia anche dall'ingranaggio sul sito. */
   numDomande: 10,
 
-  /* Testi della schermata finale (il regalo) */
+  /* Testi del diploma finale (il regalo) */
   regalo: {
-    passeggera: 'BEATRICE',
-    da: 'LAUREA',
-    a: 'OVUNQUE',
+    laureata: 'BEATRICE',
+    corso: 'la laurea in Viaggi, Puglia, Modena e Serie TV con il voto di',
     titolo: 'Il tuo regalo',
     frase: 'un viaggio a tua scelta!',
     sotto: 'Scegli la destinazione, prepara la valigia e vivi questa nuova avventura!'
   },
 
   /* Frasi a caso dopo ogni risposta */
-  frasiGiusta: ['Timbro sul passaporto!', 'Esatto!', 'Brava, dottoressa!', 'Passaporto vidimato!', 'Si vola!', '¡Correcto!'],
-  frasiSbagliata: ['Punto errore!', 'Visto respinto!', 'Ops, dogana!', 'Niente timbro…', '¡Incorrecto!'],
+  frasiGiusta: ['Trenta e lode!', 'La commissione approva!', 'Brava, dottoressa!', 'Esatto!', 'Una foglia in più!', '¡Correcto!'],
+  frasiSbagliata: ['Punto errore!', 'Il relatore sospira…', 'Rimandata a settembre!', 'La commissione si guarda perplessa…', '¡Incorrecto!'],
 
   /* Categorie. "quante" = quante domande di questa categoria su 10
      (in proporzione se ne scegli di più o di meno). */

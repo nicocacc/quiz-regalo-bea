@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6a42d2">
 <meta name="robots" content="noindex">
-<title>Il quiz di Bea</title>
-<meta name="claude:search" content="Quiz a scelta multipla con un mappamondo viola che gira fino al luogo di ogni domanda. Si risponde toccando A, B o C, si contano punti corretto e punti errore, e alla fine compare una carta d’imbarco con il regalo. Domande su città latinoamericane, Puglia, Modena e serie TV.">
+<title>L'ultimo esame di Bea</title>
+<meta name="claude:search" content="Quiz di laurea a scelta multipla: ogni risposta giusta aggiunge una foglia bianca alla corona d'alloro, ogni sbagliata un punto errore. Viola e rosa, con tocco e nastro. Alla fine un diploma con il voto di laurea e il regalo. Domande su città latinoamericane, Puglia, Modena e serie TV.">
 <link rel="stylesheet" href="quiz.css">
 </head>
 <body>
@@ -18,17 +18,18 @@
   </button>
   <div class="cover-in">
     <div class="cover-text">
-      <div class="chip-row"><span class="chip on">Quiz di laurea</span><span class="chip">🎓 ✈</span></div>
-      <h1>Pronta per il regalo, Bea?</h1>
-      <p class="lede">Rispondi alle domande e gira il mondo: Latinoamérica, Puglia contro Modena e serie TV.
-        Ogni risposta giusta è un <b>punto corretto</b>, ogni sbagliata un <b>punto errore</b>. Alla fine arriva il regalo.</p>
-      <button class="btn primary big" id="btnStart">Inizia il quiz</button>
+      <div class="chip-row"><span class="chip on">Sessione di laurea</span><span class="chip">19 dicembre 2026</span></div>
+      <h1>Dottoressa Bea, manca l'ultimo esame.</h1>
+      <p class="lede">Una commissione molto severa ti farà qualche domanda: Latinoamérica, Puglia contro Modena e serie TV.
+        Ogni risposta giusta è un <b>punto corretto</b> e una foglia sulla tua corona d'alloro, ogni sbagliata un <b>punto errore</b>.
+        Alla fine ricevi il diploma… e il regalo.</p>
+      <button class="btn primary big" id="btnStart">Inizia l'esame</button>
     </div>
-    <div class="globe" id="coverGlobe"></div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- ============ 2. GIOCO ============ -->
+<!-- ============ 2. ESAME ============ -->
 <section id="game" class="screen">
   <header class="hud">
     <div class="hud-n">Domanda <b class="num" id="qNum">1</b> di <span class="num" id="qTot">10</span></div>
@@ -37,8 +38,8 @@
   </header>
 
   <div class="stage">
-    <div class="globe-panel">
-      <div class="globe" id="gameGlobe"></div>
+    <div class="wreath-panel">
+      <div class="wreath" id="wreath" aria-hidden="true"></div>
     </div>
 
     <article class="card qcard" id="page">
@@ -53,40 +54,34 @@
       <div class="stamp" id="stamp"></div>
     </article>
   </div>
-
-  <footer class="visas" id="visas" aria-label="Domande"></footer>
 </section>
 
-<!-- ============ 3. REGALO ============ -->
+<!-- ============ 3. DIPLOMA ============ -->
 <section id="end" class="screen">
   <div class="confetti" id="confetti" aria-hidden="true"></div>
-  <div class="ticket">
-    <div class="t-main">
-      <div class="t-head"><span>Carta d'imbarco</span><img id="tDog" alt=""></div>
-      <div class="t-route">
-        <div><small>Da</small><b id="tDa">LAUREA</b></div>
-        <div class="t-line"><i></i><svg viewBox="0 0 24 24"><path class="pl" d="M12 1.6c.9 0 1.55.8 1.55 1.9v5.3l8.2 5.05v2.15l-8.2-2.5v5.15l2.2 1.6v1.6L12 20.9l-3.75.95v-1.6l2.2-1.6v-5.15l-8.2 2.5V14l8.2-5.05V3.5c0-1.1.65-1.9 1.55-1.9z" transform="rotate(90 12 12)"/></svg><i></i></div>
-        <div><small>A</small><b id="tA">OVUNQUE</b></div>
+  <div class="diploma">
+    <div class="d-head"><span>Università del Quiz</span><span class="d-sub">Diploma di laurea</span></div>
+    <div class="d-body">
+      <div class="d-seal" id="dSeal" aria-hidden="true"></div>
+      <p class="d-small">Si conferisce a</p>
+      <div class="d-name" id="dName">BEATRICE</div>
+      <p class="d-small" id="dCorso">la laurea in Viaggi, Puglia, Modena e Serie TV con il voto di</p>
+      <div class="d-grade" id="dGrade">110 e lode</div>
+      <div class="d-fields">
+        <div><small>Punti corretto</small><b class="num" id="dOk">0</b></div>
+        <div><small>Punti errore</small><b class="num" id="dKo">0</b></div>
+        <div><small>Domande</small><b class="num" id="dTot">10</b></div>
       </div>
-      <div class="t-fields">
-        <div><small>Passeggera</small><b id="tName">BEATRICE</b></div>
-        <div><small>Punti corretto</small><b class="num" id="tOk">0</b></div>
-        <div><small>Punti errore</small><b class="num" id="tKo">0</b></div>
+      <p class="d-verdict" id="dVerdict"></p>
+      <div class="d-gift">
+        <small id="dTitolo">Il tuo regalo</small>
+        <div class="d-big" id="dFrase">un viaggio a tua scelta!</div>
+        <p id="dSotto"></p>
       </div>
-      <p class="t-verdict" id="tVerdict"></p>
-      <div class="t-gift">
-        <small id="tTitolo">Il tuo regalo</small>
-        <div class="t-big" id="tFrase">un viaggio a tua scelta!</div>
-        <p id="tSotto"></p>
-      </div>
-    </div>
-    <div class="t-stub">
-      <small>Gate</small><b>30L</b>
-      <small>Posto</small><b>1A</b>
-      <div class="barcode"></div>
+      <div class="d-sign"><span>La commissione</span><span>Il relatore</span></div>
     </div>
   </div>
-  <button class="btn ghost" id="btnAgain">Gioca di nuovo</button>
+  <button class="btn ghost" id="btnAgain">Rifai l'esame</button>
 </section>
 
 <!-- ============ IMPOSTAZIONI ============ -->
@@ -106,9 +101,6 @@
   </form>
 </dialog>
 
-<script src="vendor/d3-array.min.js"></script>
-<script src="vendor/d3-geo.min.js"></script>
-<script src="vendor/mondo.js"></script>
 <script src="domande.js"></script>
 <script src="quiz.js"></script>
 </body>
